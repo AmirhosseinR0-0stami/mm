@@ -1,0 +1,685 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff6b9d;
+    --dark-pink: #e94e85;
+    --light-pink: #fff0f5;
+    --soft-pink: #ffe0eb;
+    --text: #75445a;
+    --white: #ffffff;
+}
+
+body {
+    font-family: "Vazirmatn", sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe0eb 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #ffd6e5 0, transparent 35%),
+        linear-gradient(135deg, #fff5f8, #ffeaf1, #fff0f5);
+
+    color: var(--text);
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+/* =========================
+   BACKGROUND HEARTS
+========================= */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: #f48bad;
+    opacity: 0;
+    animation: floatHeart linear infinite;
+    user-select: none;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    80% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(40deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   SPARKLES
+========================= */
+
+.sparkle {
+    position: fixed;
+    color: #ee8bab;
+    pointer-events: none;
+    animation: sparkle 3s ease-in-out infinite;
+    z-index: 0;
+}
+
+.sparkle-1 {
+    top: 15%;
+    left: 12%;
+    font-size: 32px;
+}
+
+.sparkle-2 {
+    top: 25%;
+    right: 10%;
+    font-size: 26px;
+    animation-delay: 1s;
+}
+
+.sparkle-3 {
+    bottom: 15%;
+    left: 18%;
+    font-size: 25px;
+    animation-delay: 1.5s;
+}
+
+.sparkle-4 {
+    bottom: 20%;
+    right: 15%;
+    font-size: 35px;
+    animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(30deg);
+    }
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.main-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 510px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.top-decoration {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--pink);
+}
+
+.top-decoration span {
+    font-size: 25px;
+}
+
+.top-text {
+    font-size: 11px !important;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.love-card {
+    width: 100%;
+    min-height: 490px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 32px;
+    padding: 35px 32px 25px;
+    box-shadow:
+        0 25px 70px rgba(220, 104, 145, 0.13),
+        0 5px 20px rgba(220, 104, 145, 0.06);
+    overflow: visible;
+    position: relative;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.card-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heart-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 23px;
+    background: linear-gradient(135deg, #ff8bb1, #ff5e91);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+    transform: rotate(-8deg);
+    animation: heartBeat 2s ease-in-out infinite;
+}
+
+.heart-icon span {
+    font-size: 32px;
+    color: white;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-8deg) scale(1.09);
+    }
+}
+
+.mini-hearts {
+    color: #f48bad;
+    font-size: 16px;
+    letter-spacing: 7px;
+    margin-top: 12px;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    color: #b17a91;
+    margin-top: 5px;
+    font-weight: 400;
+}
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-wrapper {
+    margin-top: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #b17a91;
+    margin-bottom: 9px;
+}
+
+.progress-info span:last-child {
+    font-weight: 800;
+    color: var(--pink);
+    direction: ltr;
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background: #fce4ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff9bb9, #ed548b);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+.question-section {
+    text-align: center;
+    padding-top: 34px;
+}
+
+.question-number {
+    color: #e68baa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    direction: ltr;
+}
+
+.question-title {
+    margin-top: 16px;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.8;
+    color: #77425b;
+    transition: opacity 0.25s ease;
+}
+
+.question-hint {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #c18da2;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons-container {
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 25px;
+    position: relative;
+}
+
+.answer-btn {
+    border: none;
+    border-radius: 17px;
+    padding: 15px 20px;
+    min-height: 55px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        transform 0.35s cubic-bezier(.2,.8,.2,1),
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        font-size 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    position: relative;
+    z-index: 2;
+    touch-action: manipulation;
+}
+
+.yes-btn {
+    color: white;
+    background: linear-gradient(135deg, #ff8bb1, #f45e91);
+    box-shadow: 0 8px 20px rgba(244, 94, 145, 0.25);
+    flex: 0 0 auto;
+    min-width: 115px;
+}
+
+.yes-btn:active {
+    filter: brightness(1.05);
+}
+
+.btn-heart {
+    font-size: 17px;
+}
+
+.no-btn {
+    color: #b17a91;
+    background: #fff0f5;
+    border: 1px solid #f9d5e2;
+    flex: 0 0 auto;
+    min-width: 115px;
+}
+
+.no-btn:active {
+    filter: brightness(0.97);
+}
+
+/* =========================
+   BOTTOM TEXT
+========================= */
+
+.bottom-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #c49aab;
+    margin-top: 17px;
+    direction: ltr;
+}
+
+.bottom-heart {
+    color: #f16c99;
+    font-size: 14px;
+}
+
+.outside-caption {
+    color: #bd849b;
+    font-size: 12px;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.outside-caption span {
+    color: var(--pink);
+}
+
+/* =========================
+   QUESTION ANIMATION
+========================= */
+
+.question-section.fade-out {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.question-section.fade-in {
+    animation: questionEnter 0.45s ease forwards;
+}
+
+@keyframes questionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FULL SCREEN BUTTON
+========================= */
+
+.answer-btn.full-screen {
+    position: fixed;
+    inset: 0;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-width: 100vw !important;
+    min-height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0;
+    font-size: clamp(30px, 9vw, 65px) !important;
+    z-index: 9999;
+    transform: none !important;
+    box-shadow: none;
+}
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.final-section {
+    display: none;
+    text-align: center;
+    padding: 25px 0 5px;
+    animation: questionEnter 0.7s ease forwards;
+}
+
+.final-section.show {
+    display: block;
+}
+.final-heart {
+    font-size: 50px;
+    animation: heartBeat 1.5s infinite;
+}
+
+.final-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #e78aaa;
+    font-weight: 800;
+    margin-top: 13px;
+    direction: ltr;
+}
+
+.final-title {
+    font-size: 27px;
+    font-weight: 900;
+    color: #e9578d;
+    margin-top: 12px;
+}
+
+.final-divider {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    color: #f38cac;
+    font-size: 18px;
+    margin: 12px 0 20px;
+}
+
+.final-text {
+    background: #fff5f8;
+    border: 1px solid #ffe0eb;
+    border-radius: 20px;
+    padding: 20px 15px;
+    line-height: 2.4;
+    font-size: 13px;
+    color: #80516a;
+}
+
+.final-text p {
+    margin-bottom: 8px;
+}
+
+.final-text p:last-child {
+    margin-bottom: 0;
+}
+
+.last-line {
+    font-weight: 900;
+    color: #e9578d;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.final-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #e78aaa;
+    direction: ltr;
+}
+
+.final-hearts {
+    margin-top: 17px;
+    font-size: 21px;
+    letter-spacing: 5px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 18px 14px;
+    }
+
+    .main-container {
+        gap: 13px;
+    }
+
+    .love-card {
+        padding: 27px 19px 22px;
+        min-height: 460px;
+        border-radius: 27px;
+    }
+
+    .heart-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 20px;
+    }
+
+    .heart-icon span {
+        font-size: 29px;
+    }
+
+    .progress-wrapper {
+        margin-top: 24px;
+    }
+
+    .question-section {
+        padding-top: 29px;
+    }
+
+    .question-title {
+        font-size: 22px;
+        margin-top: 13px;
+    }
+
+    .question-hint {
+        font-size: 11px;
+    }
+
+    .buttons-container {
+        gap: 9px;
+        min-height: 130px;
+        margin-top: 20px;
+    }
+
+    .answer-btn {
+        font-size: 12px;
+        padding: 14px 13px;
+        border-radius: 14px;
+    }
+
+    .yes-btn,
+    .no-btn {
+        min-width: 105px;
+    }
+
+    .final-title {
+        font-size: 24px;
+    }
+
+    .final-text {
+        font-size: 12px;
+        padding: 17px 12px;
+        line-height: 2.5;
+    }
+
+    .sparkle-1 {
+        left: 5%;
+    }
+
+    .sparkle-2 {
+        right: 5%;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .love-card {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .buttons-container {
+        gap: 6px;
+    }
+
+    .answer-btn {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
+
+    .question-title {
+        font-size: 20px;
+    }
+
+}
+
+
+
+
+
+/* Independent button scaling */
+
+.buttons-container {
+    position: relative;
+    isolation: isolate;
+}
+
+.answer-btn {
+    transform-origin: center center;
+    will-change: transform;
+    flex-shrink: 0;
+}
+
+/* Full screen button */
+.answer-btn.full-screen {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    min-width: 100vw !important;
+    min-height: 100vh !important;
+
+    margin: 0 !important;
+    padding: 20px !important;
+
+    border-radius: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    transform: none !important;
+
+    z-index: 99999 !important;
+
+    transition:
+        background 0.3s ease,
+        opacity 0.3s ease;
+
+    font-size: clamp(30px, 9vw, 65px) !important;
+}
